@@ -154,13 +154,30 @@
     var messages = CONFIG.tickerMessages || [];
     if (!messages.length) return ticker;
 
-    var index = 0;
+    // Mantiene el ciclo entre páginas dentro de la misma pestaña:
+    // al cargar, retoma el mensaje que seguía en vez de volver al primero.
+    // sessionStorage se borra al cerrar la pestaña, así una visita nueva
+    // vuelve a empezar desde el primer mensaje.
+    var TICKER_KEY = "tt-ticker-index";
+    function loadTickerIndex() {
+      try {
+        var saved = parseInt(window.sessionStorage.getItem(TICKER_KEY), 10);
+        if (!isNaN(saved) && saved >= 0) return saved % messages.length;
+      } catch (e) {}
+      return 0;
+    }
+    function saveTickerIndex(value) {
+      try { window.sessionStorage.setItem(TICKER_KEY, String(value)); } catch (e) {}
+    }
+
+    var index = loadTickerIndex();
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var SPEED = 90; // píxeles por segundo
 
     function show() {
       msg.textContent = messages[index];
       index = (index + 1) % messages.length;
+      saveTickerIndex(index);
 
       if (reduceMotion) {
         msg.classList.add("tt-ticker-static");
