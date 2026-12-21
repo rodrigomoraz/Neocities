@@ -14,7 +14,7 @@ window.TELETEXT_CONFIG = {
 
   // Mensajes de la cinta superior (se ciclan de derecha a izquierda).
   tickerMessages: [
-    "Vamos por la once",
+    "Llegó la once. La máquina bicampeón",
     "Arriba el Cruz Azul",
     "Anúnciate aquí",
     "Gracias por tu visita"
